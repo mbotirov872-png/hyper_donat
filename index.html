@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hyper Launcher — Minecraft launcher</title>
+  <meta name="description" content="Hyper Launcher: Minecraft Java uchun launcher. PRO obuna, Coin va balansni Telegram akkaunt orqali boshqaring." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233fae78'/%3E%3Cpath fill='%2307130d' d='M3 3h2v4h6V3h2v10h-2V9H5v4H3z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Silkscreen:wght@400;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#/" aria-label="Hyper Launcher bosh sahifa">
+        <span class="brand-mark">HY</span>
+        <span class="brand-name">Hyper Launcher</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Asosiy menyu">
+        <a href="#/" data-route="">Bosh sahifa</a>
+        <a href="#/store" data-route="store">Do'kon</a>
+        <a href="#/account" data-route="account">Kabinet</a>
+        <a href="#/rules" data-route="rules">Qoidalar</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="/download/launcher" id="nav-download">Yuklab olish</a>
+    </div>
+  </header>
+
+  <main id="view" class="wrap" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="brand-name">Hyper Launcher</div>
+        <p class="muted small">Minecraft Java Edition uchun mustaqil launcher. Mojang yoki Microsoft bilan aloqasi yo'q.</p>
+      </div>
+      <nav class="footer-links" aria-label="Huquqiy sahifalar">
+        <a href="#/rules">Foydalanish qoidalari</a>
+        <a href="#/refund">Qaytarish siyosati</a>
+        <a href="#/privacy">Maxfiylik</a>
+        <a href="#" id="footer-telegram" hidden>Telegram kanal</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/scene.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

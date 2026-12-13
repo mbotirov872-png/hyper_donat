@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Admin — Hyper Launcher</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="wrap" style="padding-top:40px">
+    <h1 style="font-size:2rem">Balans to'ldirish buyurtmalari</h1>
+    <p class="muted" style="margin:8px 0 20px">Pul kartangizga tushganini tekshirib, buyurtmani tasdiqlang.</p>
+    <div class="row" style="margin-bottom:20px">
+      <input id="key" type="password" placeholder="Admin kaliti (.env dagi ADMIN_KEY)" style="max-width:340px" autocomplete="off" />
+      <button class="btn btn-primary btn-sm" id="load">Kirish</button>
+      <select id="filter" style="background:#0d1014;color:inherit;border:1px solid #353b47;padding:10px;border-radius:6px">
+        <option value="REVIEW">Tekshirilmoqda</option>
+        <option value="PENDING">To'lov kutilmoqda</option>
+        <option value="PAID">To'langan</option>
+        <option value="REJECTED">Rad etilgan</option>
+        <option value="">Hammasi</option>
+      </select>
+    </div>
+    <div id="msg" class="notice" hidden></div>
+    <div class="scroll-x"><table id="tbl" hidden>
+      <thead><tr><th>Sana</th><th>Kod</th><th>Foydalanuvchi</th><th>Summa</th><th>Izoh</th><th>Holat</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </main>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
