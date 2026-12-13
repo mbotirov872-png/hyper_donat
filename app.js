@@ -1,8 +1,11 @@
 (() => {
   'use strict';
 
+  const LAUNCHER_DOWNLOAD_URL =
+    'https://github.com/mbotirov872-png/hyper_donat/releases/download/v1.0.0/Hyper.Launcher.Setup.1.0.0.exe';
+
   const S = {
-    config: { botConfigured: false, paymentConfigured: false, devLogin: false, downloadReady: false },
+    config: { botConfigured: false, paymentConfigured: false, devLogin: false, downloadReady: true },
     catalog: null,
     token: localStorage.getItem('hy_token') || '',
     user: null,
@@ -77,12 +80,14 @@
       toast(err.message, true);
     }
     const dl = document.getElementById('nav-download');
-    if (!S.config.downloadReady) {
-      dl.textContent = 'Tez orada';
-      dl.setAttribute('aria-disabled', 'true');
-      dl.classList.add('btn-ghost');
-      dl.classList.remove('btn-primary');
-      dl.removeAttribute('href');
+    if (dl) {
+      dl.textContent = 'Yuklab olish (.exe)';
+      dl.removeAttribute('aria-disabled');
+      dl.classList.remove('btn-ghost');
+      dl.classList.add('btn-primary');
+      dl.setAttribute('href', LAUNCHER_DOWNLOAD_URL);
+      dl.setAttribute('target', '_blank');
+      dl.setAttribute('rel', 'noopener noreferrer');
     }
     const tg = document.getElementById('footer-telegram');
     if (S.config.telegramChannel) {
@@ -105,9 +110,8 @@
 
   // ---------- sahifalar ----------
   function downloadButton(cls = 'btn btn-primary') {
-    return S.config.downloadReady
-      ? `<a class="${cls}" href="/download/launcher">Windows uchun yuklab olish</a>`
-      : `<button class="${cls.includes('btn-lg') ? 'btn btn-glass btn-lg' : 'btn btn-ghost'}" disabled>Yuklab olish tez orada</button>`;
+    const label = cls.includes('btn-lg') ? 'Windows uchun yuklab olish (.exe)' : 'Yuklab olish (.exe)';
+    return `<a class="${cls}" href="${esc(LAUNCHER_DOWNLOAD_URL)}" target="_blank" rel="noopener noreferrer" download>${label}</a>`;
   }
 
   function homePage() {
